@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH -J hamming
+#SBATCH -D /home/alumno10/lab-gpu
+#SBATCH -o hamming-%j.out
+#SBATCH -e hamming-%j.err
+#SBATCH --mem=8G
+
+#Lanzar a la cola hpc-bio-bohr-excl, con nombre hamming, en directorio de trabajo /home/alumno10/lab-gpu, guardando las salidas  y
+#los errores de programa y reservando memoria, porque si supera cierto requerimiento de memoria por defecto, el trabajo falla
+#y no se realiza
+
+module load anaconda/2025.06 cuda/12.3
+echo "Cola=hpc-bio-bohr-excl N=1000 LENGTH=10000"
+time ipython hamming-gpu-alumno10.ipynb -- 1000 10000
