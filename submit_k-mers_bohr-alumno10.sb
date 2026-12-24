@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH -J kmers
+#SBATCH -D /home/alumno10/lab-gpu
+#SBATCH -o kmers-%j.out
+#SBATCH -e kmers-%j.err
+#SBATCH --mem=16G
+
+module load anaconda/2025.06 cuda/12.3
+
+for par in "300 1000" "3000 1000" "300 10000"; do 
+    read N LENGTH <<< "$par" 
+    echo "N=$N LENGTH=$LENGTH" time 
+    ipython k-mers-gpu-alumno10.ipynb -- $N $LENGTH
+done
+
+#Se recorre un bucle por pares, equivalente a las 300 secuencias de 1000 bases, luego 3000 secuencias de 1000 bases y por último
+#300 secuencias de 10000 bases cada una.
+
+module unload anaconda/2025.06 cuda/12.3
+
